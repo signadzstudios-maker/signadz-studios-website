@@ -5,5 +5,5 @@ export default defineConfig({
   site: 'https://signadzstudios.com',
   trailingSlash: 'never',
   build: { format: 'file' },
-  integrations: [sitemap({ filter: (page) => !page.includes('/thank-you') && !page.includes('/404') })],
+  integrations: [sitemap({ lastmod: new Date(), filter: (page) => !page.includes('/thank-you') && !page.includes('/404') })],
 });
