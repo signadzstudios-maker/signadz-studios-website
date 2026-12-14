@@ -1,5 +1,7 @@
 # SignAdz Studios website
 
+Live at https://signadzstudios.com. Every push to `main` deploys automatically on Vercel.
+
 Static site built with Astro. Animation: GSAP + ScrollTrigger, Lenis smooth scroll, Three.js (hero object, lazy-loaded).
 
 ## Run locally
