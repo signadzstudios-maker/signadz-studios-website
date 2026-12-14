@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site.js';
+---
+<Base title="Terms of Use | SignAdz Studios" description="The terms that apply when you use the SignAdz Studios website.">
+  <PageHero eyebrow="Legal" crumbs={[{ name: 'Terms' }]}><span class="ln"><span>Terms of use</span></span></PageHero>
+  <section class="section white"><div class="wrap"><div class="prose">
+    <p><em>Last updated: December 2026</em></p>
+    <h2>Using this website</h2>
+    <p>This website is provided by {site.name} for general information about our services. By using it you agree to these terms.</p>
+    <h2>Content and intellectual property</h2>
+    <p>The text, designs, logos and case-study visuals on this site belong to {site.name} or to our clients and are shown with permission. Please do not copy or reuse them without written consent.</p>
+    <h2>Results</h2>
+    <p>Case-study results describe outcomes for specific clients. Results for your business depend on your market, offer, budget and other factors, and are not guaranteed.</p>
+    <h2>Engagements</h2>
+    <p>Any paid work is governed by a separate written proposal or agreement, which takes precedence over these terms.</p>
+    <h2>Contact</h2>
+    <p>Questions about these terms? Email <a href={`mailto:${site.email}`}>{site.email}</a> or call {site.phone}.</p>
+  </div></div></section>
+</Base>

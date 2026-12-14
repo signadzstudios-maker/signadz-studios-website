@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTA from '../../components/CTA.astro';
+import { posts, fmtDate } from '../../data/posts.js';
+import { crumbs } from '../../data/seo.js';
+---
+<Base title="Digital Marketing Blog | SEO, Meta Ads & Growth Tips | SignAdz Studios"
+  description="Practical guides on SEO, Meta Ads, branding and growth for Hyderabad businesses, from the team at SignAdz Studios."
+  schema={[crumbs([{ name: 'Insights', href: '/blog' }])]}>
+  <PageHero eyebrow="Insights" crumbs={[{ name: 'Insights' }]} lead="Practical guides on SEO, Meta Ads, branding and growth, written for businesses in Hyderabad and across India.">
+    <span class="ln"><span>Notes from</span></span><span class="ln"><span class="it">the growth team.</span></span>
+  </PageHero>
+  <section class="section">
+    <div class="wrap grid-3" data-reveal="stagger">
+      {posts.map((p) => (
+        <a class="post-card" href={`/blog/${p.slug}`} data-tilt="4">
+          <span class="meta">{p.category} · {p.read} min read</span>
+          <h2 class="h-3">{p.h1}</h2>
+          <p class="muted">{p.excerpt}</p>
+          <span class="muted" style="font-size:13px">{fmtDate(p.date)}</span>
+          <span class="link-arrow">Read article <span>→</span></span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <CTA />
+</Base>

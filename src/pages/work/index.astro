@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTA from '../../components/CTA.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import { work } from '../../data/site.js';
+import { crumbs } from '../../data/seo.js';
+const cats = [...new Set(work.map((w) => w.category))];
+---
+<Base title="Our Work | Case Studies in Branding, Ads & Product Visuals | SignAdz Studios"
+  description="Case studies from SignAdz Studios, Hyderabad: 340% revenue growth for KARAARI, 2,400+ leads at ₹85 for SIS Dail Group, brand launches, campaigns and packaging."
+  schema={[crumbs([{ name: 'Work', href: '/work' }])]}>
+  <PageHero eyebrow="Selected work" crumbs={[{ name: 'Work' }]} lead="Campaigns, brand identities, product visuals and packaging, with the numbers behind them.">
+    <span class="ln"><span>Real clients.</span></span><span class="ln"><span class="it">Real numbers.</span></span>
+  </PageHero>
+  <section class="section">
+    <div class="wrap">
+      <div class="filter" role="group" aria-label="Filter projects" data-reveal="fade">
+        <button type="button" aria-pressed="true" data-filter="all">All projects</button>
+        {cats.map((c) => <button type="button" aria-pressed="false" data-filter={c}>{c}</button>)}
+      </div>
+      <div class="grid-3" id="work-grid">
+        {work.map((w, i) => <div class="work-item" data-cat={w.category} data-reveal="fade" data-delay={(i % 3) * .1}><WorkCard item={w} /></div>)}
+      </div>
+    </div>
+  </section>
+  <CTA title="Have a project" accent="in mind?" text="Let's bring your brand, campaign or product visuals to life." />
+</Base>
+<script>
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  const btns = document.querySelectorAll('[data-filter]');
+  const items = document.querySelectorAll('.work-item');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const f = b.dataset.filter;
+    items.forEach((it) => {
+      const show = f === 'all' || it.dataset.cat === f;
+      it.classList.toggle('is-out', !show);
+      if (show) { it.style.opacity = '1'; it.style.transform = 'none'; }
+    });
+    ScrollTrigger.refresh();
+  }));
+</script>

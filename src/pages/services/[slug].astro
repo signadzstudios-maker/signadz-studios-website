@@ -1,0 +1,97 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTA from '../../components/CTA.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import { services, work, site } from '../../data/site.js';
+import { crumbs, faqSchema } from '../../data/seo.js';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+const words = s.headline.split(' ');
+const cut = Math.ceil(words.length / 2);
+const related = {
+  'meta-ads': ['sis-dail-group', 'karaari-in', 'tambulam'],
+  'digital-marketing': ['karaari-in', 'sis-dail-group', 'tambulam'],
+  'social-media-marketing': ['tambulam', 'karaari-in', 'snitch-campaign-designs'],
+  'branding-design': ['tambulam', 'haka-designer-studio', 'myntra-branding'],
+  'production-brand-films': ['karaari-in', 'arctic-fox-backpack-visual-campaign', 'snitch-campaign-designs'],
+}[s.slug] || ['karaari-in', 'sis-dail-group', 'tambulam'];
+const relatedWork = related.map((r) => work.find((w) => w.slug === r)).filter(Boolean);
+const others = services.filter((o) => o.slug !== s.slug && o.group === s.group).slice(0, 3);
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Service', name: s.name, serviceType: s.name, description: s.description,
+    provider: { '@id': site.url + '/#business' }, areaServed: [{ '@type': 'City', name: 'Hyderabad' }, { '@type': 'Country', name: 'India' }], url: `${site.url}/services/${s.slug}` },
+  faqSchema(s.faqs),
+  crumbs([{ name: 'Services', href: '/services' }, { name: s.name, href: `/services/${s.slug}` }]),
+];
+---
+<Base title={s.title} description={s.description} schema={schema}>
+  <PageHero eyebrow={s.group === 'technology' ? s.name : `${s.name} · Hyderabad`} crumbs={[{ name: 'Services', href: '/services' }, { name: s.name }]} lead={s.intro[0]}>
+    <span class="ln"><span>{words.slice(0, cut).join(' ')}</span></span><span class="ln"><span class="it">{words.slice(cut).join(' ')}</span></span>
+    <div slot="extra" class="hero-ctas" data-reveal="fade" data-delay=".35">
+      <a class="btn btn-red" href="/contact" data-magnetic>Book a free strategy call <span class="arr">→</span></a>
+      <a class="btn btn-line" href={site.whatsapp} target="_blank" rel="noopener" data-magnetic>WhatsApp us</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow" data-reveal="fade">Our approach</p>
+        <div class="prose" data-reveal="fade" style="margin-top:18px">
+          {s.intro.slice(1).map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+      <div>
+        <h2 class="h-3" data-reveal="fade" style="margin-bottom:20px">What you get</h2>
+        <ul class="ticks" data-reveal="stagger">{s.benefits.map((b) => <li>{b}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap">
+      <div class="sec-head"><div>
+        <p class="eyebrow" data-reveal="fade">Process</p>
+        <h2 class="h-1" data-split><span class="ln"><span>How we deliver</span></span><span class="ln"><span class="it">{s.name.toLowerCase().includes('seo') ? 'SEO' : s.name}.</span></span></h2>
+      </div></div>
+      <ol class="steps" data-reveal="stagger">
+        {s.process.map((p, i) => <li class="step"><span class="num">{String(i + 1).padStart(2, '0')}</span><h3>{p}</h3></li>)}
+      </ol>
+    </div>
+  </section>
+
+  {s.group !== 'technology' && (
+    <section class="section white">
+      <div class="wrap">
+        <div class="sec-head"><div>
+          <p class="eyebrow" data-reveal="fade">Results</p>
+          <h2 class="h-1" data-split><span class="ln"><span>Work that</span></span><span class="ln"><span class="it">proves it.</span></span></h2>
+        </div><a class="link-arrow" href="/work" data-reveal="fade">All case studies <span>→</span></a></div>
+        <div class="grid-3">{relatedWork.map((w, i) => <div data-reveal="fade" data-delay={i * .1}><WorkCard item={w} ratio="ratio-43" /></div>)}</div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow" data-reveal="fade">FAQ</p>
+        <h2 class="h-1" data-split style="margin-top:14px"><span class="ln"><span>Questions about</span></span><span class="ln"><span class="it">{s.name}.</span></span></h2>
+        {others.length > 0 && (
+          <div style="margin-top:40px" data-reveal="fade">
+            <p class="muted" style="font-size:14px;margin-bottom:10px">Related services</p>
+            <ul style="list-style:none;margin:0;padding:0;display:grid;gap:12px">{others.map((o) => <li><a class="link-arrow" href={`/services/${o.slug}`}>{o.name} <span>→</span></a></li>)}</ul>
+          </div>
+        )}
+      </div>
+      <div class="faq" data-reveal="stagger">
+        {s.faqs.map((f) => <details><summary>{f.q}<span class="pm" aria-hidden="true"></span></summary><p class="ans">{f.a}</p></details>)}
+      </div>
+    </div>
+  </section>
+  <CTA />
+</Base>

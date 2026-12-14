@@ -1,0 +1,20 @@
+---
+// Dark page header used by every inner page. crumbs: [{name, href?}]
+const { eyebrow, crumbs = [], lead } = Astro.props;
+---
+<section class="hero page-hero dark" data-hero>
+  <div class="hero-grid-bg" data-speed="0.12" aria-hidden="true"></div>
+  <div class="hero-glow" data-speed="-0.25" aria-hidden="true"></div>
+  <span class="deco-ring" style="width:380px;height:380px;right:-120px;bottom:-200px" data-speed="-0.3" aria-hidden="true"></span>
+  <div class="wrap page-hero-in">
+    {crumbs.length > 0 && (
+      <nav class="breadcrumb" aria-label="Breadcrumb" data-reveal="fade">
+        <a href="/">Home</a>{crumbs.map((c) => <> <span aria-hidden="true">/</span> {c.href ? <a href={c.href}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</>)}
+      </nav>
+    )}
+    {eyebrow && <p class="eyebrow" data-reveal="fade">{eyebrow}</p>}
+    <h1 class="h-1" data-split><slot /></h1>
+    {lead && <p class="lead" data-reveal="fade" data-delay=".25">{lead}</p>}
+    <slot name="extra" />
+  </div>
+</section>

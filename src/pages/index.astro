@@ -1,0 +1,264 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkCard from '../components/WorkCard.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import CTA from '../components/CTA.astro';
+import { coreServices, work, testimonials, site } from '../data/site.js';
+import { posts, fmtDate } from '../data/posts.js';
+
+const featured = work.filter((w) => w.featured);
+const results = [
+  { k: 'KARAARI · Jewellery', v: 340, s: '%', t: 'more online revenue in 6 months', red: true },
+  { k: 'SIS Dail Group · Meta Ads', v: 2400, s: '+', t: 'qualified leads at ₹85 each' },
+  { k: 'TAMBULAM · Brand launch', v: 50, s: 'K+', t: 'followers in 3 months' },
+];
+const marquee = ['SEO', 'Meta Ads', 'Brand identity', 'Performance marketing', 'Brand films', 'Product shoots', 'Lead generation', 'Websites'];
+const clients = ['KARAARI', 'TAMBULAM', 'SIS DAIL', 'HAKA', 'ARCTIC FOX', 'SNITCH', 'HIMALAYA', 'MYNTRA', 'ANDME'];
+const steps = [
+  ['Research', 'Market, audience and competitor analysis to find where the opportunity is.'],
+  ['Strategy', 'Channels, messaging, funnel and a 90-day plan, with KPIs agreed before any spend.'],
+  ['Execution', 'SEO, paid media, content and shoots, delivered in weekly sprints.'],
+  ['Scale', 'Testing, optimisation and automation, so results compound quarter on quarter.'],
+];
+const why = [
+  ['Strategy first', 'KPIs are set before we touch your budget. We report revenue and leads, not impressions.'],
+  ['Full funnel, one team', 'Strategy, ads, content, shoots and websites under one roof, working to one plan.'],
+  ['Weekly and transparent', "Weekly sprints, a live dashboard and a clear summary of what's working."],
+  ['Hyderabad specialists', 'We know the South India market: its audiences, competitors and seasons.'],
+];
+const faqs = [
+  ['What does a digital marketing agency in Hyderabad cost?', 'It depends on the channels and the scale of work. We quote a monthly retainer for strategy, creative and management, and your ad budget is paid directly to Google or Meta from your own accounts. Book a free strategy call and we will give you a clear proposal with expected results.'],
+  ['Which services does SignAdz Studios offer?', 'SEO, Meta Ads (Facebook and Instagram), social media marketing, branding and design, brand films and product shoots, website development, plus cloud and DevOps support for growing tech teams.'],
+  ['How soon will I see results?', 'Paid campaigns usually produce results within two to four weeks of going live. SEO and content build momentum over three to six months. We agree on targets and timelines before we start.'],
+  ['Where is your office?', `We are at ${site.address.line1}, ${site.address.locality}, ${site.address.city} ${site.address.postal}. We work with brands across Hyderabad and the rest of India.`],
+];
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+}];
+---
+<Base
+  title="Digital Marketing Agency in Hyderabad | SEO, Meta Ads & Branding | SignAdz Studios"
+  description="Digital marketing agency in Kondapur, Hyderabad. SEO, Meta Ads, social media, branding, brand films and websites that grow your leads and revenue."
+  schema={schema}
+>
+  <!-- Hero -->
+  <section class="hero dark" data-hero>
+    <div class="hero-grid-bg" data-speed="0.12" aria-hidden="true"></div>
+    <div class="hero-glow" data-speed="-0.25" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-top">
+        <div class="hero-copy">
+          <h1 class="eyebrow" data-reveal="fade">Digital marketing agency in Hyderabad</h1>
+          <p class="h-display" data-split data-delay=".1">
+            <span class="ln"><span>Marketing that grows</span></span>
+            <span class="ln"><span><span class="rotator it"><span><span>ambitious brands.</span><span>qualified leads.</span><span>online revenue.</span><span>loyal audiences.</span></span></span></span></span>
+          </p>
+          <p class="lead" data-reveal="fade" data-delay=".35">SEO, Meta Ads, branding and brand films, built as one growth system. Strategy first, measured in leads and revenue.</p>
+          <div class="hero-ctas" data-reveal="fade" data-delay=".45">
+            <a class="btn btn-red" href="/contact" data-magnetic>Book a free strategy call <span class="arr">→</span></a>
+            <a class="btn btn-line" href="/work" data-magnetic>See our work</a>
+          </div>
+          <dl class="hero-stats" data-reveal="stagger" data-delay=".55">
+            <div><dt><span data-count="49" data-suffix="+">49+</span></dt><dd>brands grown</dd></div>
+            <div><dt><span data-count="2019" data-from="2000">2019</span></dt><dd>in business since</dd></div>
+            <div><dt><span data-count="90" data-suffix="%">90%</span></dt><dd>clients who stay</dd></div>
+          </dl>
+        </div>
+        <div class="hero-3d" aria-hidden="true" title="Drag to spin"></div>
+      </div>
+      <div class="hero-results" data-reveal="stagger" data-delay=".7">
+        {results.map((r) => (
+          <div class={`stat-card${r.red ? ' red' : ''}`} data-tilt>
+            <div class="k">{r.k}</div>
+            <div class="v"><span data-count={r.v} data-suffix={r.s}>{r.v.toLocaleString('en-IN')}{r.s}</span></div>
+            <p class="t">{r.t}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <section class="dark" aria-label="What we do">
+    <div class="marquee"><div class="marquee-track">
+      {[...marquee, ...marquee].map((m) => <span>{m} <span class="star">✦</span></span>)}
+    </div></div>
+  </section>
+
+  <!-- Services -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow" data-reveal="fade">What we do</p>
+          <h2 class="h-1" data-split><span class="ln"><span>{coreServices.length} services.</span></span><span class="ln"><span class="it">One growth system.</span></span></h2>
+        </div>
+        <a class="link-arrow" href="/services" data-reveal="fade">All services <span>→</span></a>
+      </div>
+      <div class="svc-grid" data-reveal="stagger">
+        {coreServices.map((s, i) => (
+          <a class="svc-card" href={`/services/${s.slug}`}>
+            <span class="n">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="h-3">{s.short}</h3>
+            <p class="line">{s.line}</p>
+            <span class="go">Explore <span class="arr">→</span></span>
+          </a>
+        ))}
+        <a class="svc-card svc-card-cta" href="/contact">
+          <span class="n">→</span>
+          <h3 class="h-3">Not sure where to start?</h3>
+          <p class="line">Book a free strategy call and we will audit your marketing.</p>
+          <span class="go">Book a call <span class="arr">→</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section class="section white">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow" data-reveal="fade">Selected work</p>
+          <h2 class="h-1" data-split><span class="ln"><span>Real clients.</span></span><span class="ln"><span class="it">Real numbers.</span></span></h2>
+        </div>
+        <a class="link-arrow" href="/work" data-reveal="fade">All case studies <span>→</span></a>
+      </div>
+      <div class="grid-3 work-grid">
+        {featured.map((w, i) => <div data-reveal="fade" data-delay={i * 0.1}><WorkCard item={w} /></div>)}
+      </div>
+      <p class="clients" data-reveal="fade"><span class="muted">Brands we've worked with:</span> {clients.join(' · ')}</p>
+    </div>
+  </section>
+
+  <!-- Before / after -->
+  <section class="section dark ba-sec">
+    <span class="deco-ring" style="width:440px;height:440px;left:-180px;top:80px" data-speed="0.3" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow" data-reveal="fade">Before and after</p>
+          <h2 class="h-1" data-split><span class="ln"><span>What changes when</span></span><span class="ln"><span class="it">the system goes live.</span></span></h2>
+        </div>
+        <p class="lead" style="max-width:420px" data-reveal="fade">Drag the slider. On the left, where KARAARI started. On the right, six months after we took over their campaigns and product visuals.</p>
+      </div>
+      <div data-reveal="mask">
+        <BeforeAfter label="Compare KARAARI's online revenue before and after SignAdz" before="Before SignAdz" after="After 6 months">
+          <div slot="before" class="ba-dash is-before">
+            <div class="ba-top"><span class="k">Online revenue index</span><span class="big">100</span><span class="sub">Starting point</span></div>
+            <svg class="ba-chart" viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 190 L100 186 L200 188 L300 184 L400 187 L500 183 L600 185" fill="none" stroke="#8C8680" stroke-width="3"/>
+              <path d="M0 190 L100 186 L200 188 L300 184 L400 187 L500 183 L600 185 L600 220 L0 220Z" fill="rgba(140,134,128,.15)"/>
+            </svg>
+            <ul class="ba-list"><li>Basic product photos</li><li>Ads without a testing plan</li><li>No marketplace A+ content</li></ul>
+          </div>
+          <div slot="after" class="ba-dash is-after">
+            <div class="ba-top"><span class="k">Online revenue index</span><span class="big">440</span><span class="sub">+340% in 6 months</span></div>
+            <svg class="ba-chart" viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 190 L100 172 L200 150 L300 118 L400 86 L500 52 L600 20" fill="none" stroke="#fff" stroke-width="3"/>
+              <path d="M0 190 L100 172 L200 150 L300 118 L400 86 L500 52 L600 20 L600 220 L0 220Z" fill="rgba(255,255,255,.14)"/>
+            </svg>
+            <ul class="ba-list"><li>Styled shoots and high-end retouching</li><li>Meta Ads with weekly creative testing</li><li>Premium A+ marketplace content</li></ul>
+          </div>
+        </BeforeAfter>
+      </div>
+      <p class="ba-note" data-reveal="fade">Index: starting monthly online revenue = 100. The curve is illustrative; the 340% figure is KARAARI's reported growth. <a href="/work/karaari-in">Read the case study →</a></p>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow" data-reveal="fade">How we work</p>
+          <h2 class="h-1" data-split><span class="ln"><span>Four steps,</span></span><span class="ln"><span class="it">every engagement.</span></span></h2>
+        </div>
+      </div>
+      <ol class="steps" data-reveal="stagger">
+        {steps.map(([h, p], i) => (
+          <li class="step"><span class="num">{String(i + 1).padStart(2, '0')}</span><h3>{h}</h3><p>{p}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Testimonial -->
+  <section class="section dark quote-sec">
+    <span class="deco-dot" style="right:12%;top:22%" data-speed="0.6" aria-hidden="true"></span>
+    <span class="deco-ring" style="width:180px;height:180px;right:6%;bottom:12%" data-speed="-0.4" aria-hidden="true"></span>
+    <div class="wrap">
+      <figure class="quote">
+        <span class="qmark" aria-hidden="true" data-speed="-0.2">“</span>
+        <blockquote class="h-2" data-split>
+          <span class="ln"><span>{testimonials[0].text}</span></span>
+        </blockquote>
+        <figcaption data-reveal="fade"><strong>{testimonials[0].name}</strong><span class="muted">{testimonials[0].role}</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Why -->
+  <section class="section">
+    <div class="wrap why-grid">
+      <div class="why-panel redbg" data-tilt="4" data-reveal="mask">
+        <span class="deco-ring" style="width:320px;height:320px;right:-90px;top:-90px;border-color:rgba(255,255,255,.3)" data-speed="-0.3" aria-hidden="true"></span>
+        <img src="/images/logo-dark.webp" alt="" width="240" height="168" loading="lazy">
+        <p class="why-big"><span data-count="2019" data-from="2000">2019</span></p>
+        <p>Growing brands from our studio in Kondapur, Hyderabad.</p>
+      </div>
+      <div>
+        <p class="eyebrow" data-reveal="fade">Why SignAdz</p>
+        <h2 class="h-1" data-split style="margin:14px 0 36px"><span class="ln"><span>Not an agency.</span></span><span class="ln"><span class="it">Your growth team.</span></span></h2>
+        <div class="why-list" data-reveal="stagger">
+          {why.map(([h, p]) => <div><h3>{h}</h3><p class="muted">{p}</p></div>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEO copy + FAQ -->
+  <section class="section white">
+    <div class="wrap seo-grid">
+      <div>
+        <p class="eyebrow" data-reveal="fade">Digital marketing in Hyderabad</p>
+        <h2 class="h-2" data-reveal="fade" style="margin-top:14px">A full-service digital marketing agency in Hyderabad, built around results.</h2>
+        <div class="prose" data-reveal="fade" style="margin-top:24px;font-size:17px">
+          <p>SignAdz Studios is a digital marketing agency in Kondapur, Hyderabad. Since 2019 we have helped 49+ startups, e-commerce brands and service businesses grow with <a href="/services/seo">SEO</a>, <a href="/services/meta-ads">Meta Ads</a>, <a href="/services/social-media-marketing">social media marketing</a>, <a href="/services/branding-design">branding</a>, <a href="/services/production-brand-films">brand films</a> and <a href="/services/website-development">website development</a>.</p>
+          <p>Every engagement starts with a strategy and agreed KPIs: qualified leads, cost per lead, ROAS and revenue. Then one team plans, shoots, builds and optimises every channel together, so your budget works as one system.</p>
+        </div>
+      </div>
+      <div class="faq" data-reveal="stagger">
+        {faqs.map(([q, a]) => (
+          <details><summary>{q}<span class="pm" aria-hidden="true"></span></summary><p class="ans">{a}</p></details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Insights -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow" data-reveal="fade">Insights</p>
+          <h2 class="h-1" data-split><span class="ln"><span>Notes from</span></span><span class="ln"><span class="it">the growth team.</span></span></h2>
+        </div>
+        <a class="link-arrow" href="/blog" data-reveal="fade">All articles <span>→</span></a>
+      </div>
+      <div class="grid-3" data-reveal="stagger">
+        {posts.map((p) => (
+          <a class="post-card" href={`/blog/${p.slug}`} data-tilt="4">
+            <span class="meta">{p.category} · {p.read} min read</span>
+            <h3 class="h-3">{p.h1}</h3>
+            <p class="muted">{p.excerpt}</p>
+            <span class="link-arrow">Read article <span>→</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</Base>

@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTA from '../../components/CTA.astro';
+import { services } from '../../data/site.js';
+import { crumbs } from '../../data/seo.js';
+const groups = [
+  ['marketing', 'Marketing', 'Grow demand and turn it into leads and sales.'],
+  ['creative', 'Creative', 'The brand, content and website your marketing runs on.'],
+  ['technology', 'Technology', 'Cloud and DevOps support for growing tech teams.'],
+];
+let n = 0;
+---
+<Base title="Digital Marketing Services in Hyderabad | SEO, Ads, Branding | SignAdz Studios"
+  description="SEO, Meta Ads, social media, branding, brand films, websites, cloud and DevOps from SignAdz Studios, a digital marketing agency in Hyderabad."
+  schema={[crumbs([{ name: 'Services', href: '/services' }])]}>
+  <PageHero eyebrow="Services" crumbs={[{ name: 'Services' }]} lead="Strategy, creative and technology, planned as one system and measured in leads and revenue.">
+    <span class="ln"><span>Everything your brand</span></span><span class="ln"><span class="it">needs to grow.</span></span>
+  </PageHero>
+  {groups.map(([g, name, text], gi) => (
+    <section class={`section${gi === 1 ? ' white' : ''}`}>
+      <div class="wrap">
+        <div class="sec-head"><div>
+          <p class="eyebrow" data-reveal="fade">{String(gi + 1).padStart(2, '0')} · {name}</p>
+          <h2 class="h-2" data-reveal="fade">{text}</h2>
+        </div></div>
+        <div class="svc-grid" data-reveal="stagger">
+          {services.filter((s) => s.group === g).map((s) => (
+            <a class="svc-card" href={`/services/${s.slug}`}>
+              <span class="n">{String(++n).padStart(2, '0')}</span>
+              <h3 class="h-3">{s.name}</h3>
+              <p class="line">{s.headline}</p>
+              <span class="go">Explore <span class="arr">→</span></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+  <CTA title="Not sure which service" accent="you need?" text="Tell us your goal. We will recommend the channels that fit your business and budget, in a free strategy call." />
+</Base>

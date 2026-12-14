@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTA from '../../components/CTA.astro';
+import { work, site } from '../../data/site.js';
+import { crumbs } from '../../data/seo.js';
+export function getStaticPaths() {
+  return work.map((w, i) => ({ params: { slug: w.slug }, props: { w, next: work[(i + 1) % work.length] } }));
+}
+const { w, next } = Astro.props;
+const desc = (w.result ? `${w.client}: ${w.result.value.toLocaleString('en-IN')}${w.result.suffix} ${w.result.label}. ` : '') + w.summary;
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'CreativeWork', name: w.title, description: w.summary, creator: { '@id': site.url + '/#business' }, url: `${site.url}/work/${w.slug}`, ...(w.images[0] ? { image: w.images[0] } : {}) },
+  crumbs([{ name: 'Work', href: '/work' }, { name: w.client, href: `/work/${w.slug}` }]),
+];
+---
+<Base title={`${w.title} | SignAdz Studios`} description={desc.slice(0, 158)} schema={schema} image={w.images[0] || undefined} type="article">
+  <PageHero eyebrow={w.industry} crumbs={[{ name: 'Work', href: '/work' }, { name: w.client }]} lead={w.summary}>
+    <span class="ln"><span>{w.title.split(':')[0]}</span></span><span class="ln"><span class="it">{(w.title.split(':')[1] || '').trim()}</span></span>
+    <div slot="extra" data-reveal="fade" data-delay=".35" style="display:flex;flex-direction:column;gap:28px">
+      <div class="tags">{w.services.map((t) => <span>{t}</span>)}</div>
+      {w.result && (
+        <div class="stat-card red" style="max-width:440px" data-tilt>
+          <div class="k">Result</div>
+          <div class="v"><span data-count={w.result.value} data-suffix={w.result.suffix}>{w.result.value.toLocaleString('en-IN')}{w.result.suffix}</span></div>
+          <p style="color:#FBE3E1">{w.result.label}</p>
+        </div>
+      )}
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow" data-reveal="fade">What we did</p>
+        <h2 class="h-1" data-split style="margin-top:14px"><span class="ln"><span>The work behind</span></span><span class="ln"><span class="it">the result.</span></span></h2>
+      </div>
+      <div class="steps" style="grid-template-columns:1fr" data-reveal="stagger">
+        {w.did.map(([h, p], i) => <div class="step"><span class="num">{String(i + 1).padStart(2, '0')}</span><h3>{h}</h3><p>{p}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  {w.images.length > 0 && (
+    <section class="section" style="padding-top:0">
+      <div class="wrap gallery">
+        {w.images.map((src, i) => (
+          <div class="media pixel-wrap" data-parallax-img>
+            <img src={src} alt={`${w.client} ${w.category.toLowerCase()}, image ${i + 1}`} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" referrerpolicy="no-referrer">
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {w.quote && (
+    <section class="section dark">
+      <div class="wrap"><figure class="quote">
+        <blockquote class="h-2" data-split><span class="ln"><span>{w.quote.text}</span></span></blockquote>
+        <figcaption data-reveal="fade"><strong>{w.quote.name}</strong><span class="muted">{w.quote.role}</span></figcaption>
+      </figure></div>
+    </section>
+  )}
+
+  <section class="dark">
+    <div class="wrap">
+      <a class="next-proj" href={`/work/${next.slug}`} data-cursor="Next">
+        <div><p class="eyebrow">Next project</p><p class="h-1">{next.client}</p></div>
+        <span class="btn btn-line">View <span class="arr">→</span></span>
+      </a>
+    </div>
+  </section>
+  <CTA title="Want results" accent="like these?" />
+</Base>

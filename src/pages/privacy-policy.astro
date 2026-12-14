@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site.js';
+---
+<Base title="Privacy Policy | SignAdz Studios" description="How SignAdz Studios collects, uses and protects the information you share with us.">
+  <PageHero eyebrow="Legal" crumbs={[{ name: 'Privacy policy' }]}><span class="ln"><span>Privacy policy</span></span></PageHero>
+  <section class="section white"><div class="wrap"><div class="prose">
+    <p><em>Last updated: December 2026</em></p>
+    <h2>What we collect</h2>
+    <p>When you contact us through this website, WhatsApp, phone or email, we collect the details you choose to share: usually your name, phone number, email address, company and information about your project.</p>
+    <h2>How we use it</h2>
+    <p>We use your details only to reply to your enquiry, prepare proposals and deliver services you have asked for. We do not sell or rent your information to anyone.</p>
+    <h2>Analytics and cookies</h2>
+    <p>We may use privacy-respecting analytics to understand how visitors use the site, such as which pages are viewed. This data is aggregated and does not identify you personally.</p>
+    <h2>Third-party services</h2>
+    <p>Our contact form may be delivered through a form-processing service, and maps are provided by Google Maps. These services process data under their own privacy policies.</p>
+    <h2>Your rights</h2>
+    <p>You can ask us to show, correct or delete the information we hold about you at any time by emailing <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    <h2>Contact</h2>
+    <p>{site.name}, {site.address.line1}, {site.address.locality}, {site.address.city}, {site.address.region} {site.address.postal}, India. Phone: {site.phone}.</p>
+  </div></div></section>
+</Base>

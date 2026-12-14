@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site, services } from '../data/site.js';
+import { crumbs } from '../data/seo.js';
+const schema = [crumbs([{ name: 'Contact', href: '/contact' }]), { '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contact SignAdz Studios', url: site.url + '/contact', about: { '@id': site.url + '/#business' } }];
+---
+<Base title="Contact SignAdz Studios | Digital Marketing Agency in Kondapur, Hyderabad"
+  description="Book a free strategy call with SignAdz Studios. Visit us at Innov8 Pranava Business Park, Kondapur, Hyderabad, call +91 90190 86169 or message us on WhatsApp."
+  schema={schema}>
+  <PageHero eyebrow="Contact" crumbs={[{ name: 'Contact' }]} lead="Tell us about your business and goals. We reply within one working day, usually much sooner.">
+    <span class="ln"><span>Let's grow</span></span><span class="ln"><span class="it">your brand.</span></span>
+  </PageHero>
+  <section class="section">
+    <div class="wrap contact-grid">
+      <form class="form-card" id="lead-form" novalidate data-endpoint={site.formEndpoint} data-key={site.formAccessKey} data-reveal="fade">
+        <h2 class="h-3">Book a free strategy call</h2>
+        <div class="form-row">
+          <label class="field">Full name *<input name="name" autocomplete="name" required></label>
+          <label class="field">Phone *<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        </div>
+        <div class="form-row">
+          <label class="field">Email *<input name="email" type="email" autocomplete="email" required></label>
+          <label class="field">Company<input name="company" autocomplete="organization"></label>
+        </div>
+        <fieldset class="field" style="border:0;padding:0;margin:0">
+          <legend style="margin-bottom:8px">What do you need help with?</legend>
+          <div class="chips">
+            {services.map((s) => <label class="chip"><input type="checkbox" name="services" value={s.name}><span>{s.short}</span></label>)}
+          </div>
+        </fieldset>
+        <label class="field">Monthly marketing budget
+          <select name="budget"><option value="">Select a range</option><option>Under ₹50,000</option><option>₹50,000 – ₹1 lakh</option><option>₹1 – 3 lakh</option><option>₹3 lakh+</option><option>Not sure yet</option></select>
+        </label>
+        <label class="field">Message *<textarea name="message" required placeholder="Your goals, timeline and anything else we should know"></textarea></label>
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+        <p class="form-msg" role="status" aria-live="polite"></p>
+        <button class="btn btn-red btn-block" type="submit" data-magnetic>Send enquiry <span class="arr">→</span></button>
+        <p class="muted" style="font-size:13px">By sending this form you agree to our <a href="/privacy-policy">privacy policy</a>. We never share your details.</p>
+      </form>
+      <aside class="info-card" data-reveal="fade" data-delay=".15">
+        <span class="deco-ring" style="width:260px;height:260px;right:-100px;top:-100px" data-speed="-0.2" aria-hidden="true"></span>
+        <div><h3>Visit</h3><p>{site.address.line1}<br>{site.address.locality}, {site.address.city}<br>{site.address.region} {site.address.postal}, India</p><a class="link-arrow" style="margin-top:8px" href={site.mapsUrl} target="_blank" rel="noopener">Get directions <span>→</span></a></div>
+        <div><h3>Call</h3><a href={site.phoneHref} style="font-size:22px;font-family:var(--serif);font-weight:700">{site.phone}</a></div>
+        <div><h3>Email</h3><a href={`mailto:${site.email}`}>{site.email}</a></div>
+        <div><h3>Hours</h3><p>{site.hours}</p></div>
+        <a class="btn btn-white" href={site.whatsapp} target="_blank" rel="noopener" data-magnetic>Chat on WhatsApp <span class="arr">→</span></a>
+      </aside>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="wrap" data-reveal="mask">
+      <iframe class="map" title="SignAdz Studios location on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Innov8+Pranava+Business+Park+Kondapur+Hyderabad&output=embed"></iframe>
+    </div>
+  </section>
+</Base>
+<script>
+  const form = document.getElementById('lead-form');
+  const msg = form.querySelector('.form-msg');
+  const btn = form.querySelector('button[type="submit"]');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    if (fd.get('botcheck')) return;
+    const bad = ['name', 'phone', 'email', 'message'].find((k) => !String(fd.get(k) || '').trim());
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(fd.get('email')));
+    if (bad || !emailOk) {
+      msg.textContent = bad ? 'Please fill in your name, phone, email and message.' : 'Please enter a valid email address.';
+      const el = form.querySelector(`[name="${bad || 'email'}"]`);
+      el.focus();
+      el.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 300 });
+      return;
+    }
+    const services = fd.getAll('services').join(', ');
+    const data = { name: fd.get('name'), phone: fd.get('phone'), email: fd.get('email'), company: fd.get('company'), services, budget: fd.get('budget'), message: fd.get('message') };
+    const endpoint = form.dataset.endpoint;
+    btn.disabled = true; msg.textContent = 'Sending…';
+    if (endpoint) {
+      try {
+        const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...data, access_key: form.dataset.key, subject: 'New enquiry from signadzstudios.com' }) });
+        if (!res.ok) throw new Error();
+        location.href = '/thank-you';
+        return;
+      } catch { msg.textContent = 'Something went wrong. Opening WhatsApp instead…'; }
+    }
+    // No endpoint configured (or it failed): hand the enquiry to WhatsApp so no lead is lost.
+    const text = `Hi SignAdz Studios, I'd like a free strategy call.%0A%0AName: ${data.name}%0APhone: ${data.phone}%0AEmail: ${data.email}%0ACompany: ${data.company || '-'}%0AServices: ${services || '-'}%0ABudget: ${data.budget || '-'}%0A%0A${data.message}`;
+    window.open(`https://wa.me/919019086169?text=${text.replace(/[#&]/g, encodeURIComponent).replace(/ /g, '%20')}`, '_blank', 'noopener');
+    location.href = '/thank-you';
+  });
+</script>

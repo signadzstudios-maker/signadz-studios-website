@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CTA from '../components/CTA.astro';
+import { site, stats } from '../data/site.js';
+import { crumbs } from '../data/seo.js';
+const values = [
+  ['Strategy first', 'Every campaign starts with a clear strategy aligned to your business goals.'],
+  ['Data-driven', 'Decisions backed by analytics, not assumptions.'],
+  ['Creative excellence', 'Bold, original ideas that stand out in crowded markets.'],
+  ['Partnership', "We're not vendors. We're growth partners invested in your success."],
+  ['Transparency', 'Clear reporting, honest communication, no surprises.'],
+  ['Results-obsessed', 'We measure everything and optimise relentlessly.'],
+];
+---
+<Base title="About SignAdz Studios | Digital Marketing Agency in Kondapur, Hyderabad"
+  description="SignAdz Studios has helped 49+ brands grow since 2019. Meet the strategy-led digital marketing team at Innov8 Pranava Business Park, Kondapur, Hyderabad."
+  schema={[crumbs([{ name: 'About', href: '/about' }])]}>
+  <PageHero eyebrow="About SignAdz Studios" crumbs={[{ name: 'About' }]} lead="SignAdz Studios was founded in 2019 with a single mission: to be the growth partner ambitious brands deserve. We combine strategic thinking, creative execution and data-driven optimisation to deliver results that matter.">
+    <span class="ln"><span>We build growth systems</span></span><span class="ln"><span class="it">for ambitious brands.</span></span>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="hero-results" style="margin-top:0" data-reveal="stagger">
+        {stats.map((s, i) => (
+          <div class={`stat-card${i === 0 ? ' red' : ''}`} data-tilt style="color:#fff">
+            <div class="k">{s.label}</div>
+            <div class="v"><span data-count={s.value} data-suffix={s.suffix} data-from={s.from}>{s.value}{s.suffix}</span></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow" data-reveal="fade">Our story</p>
+        <h2 class="h-1" data-split style="margin-top:14px"><span class="ln"><span>Not an agency.</span></span><span class="ln"><span class="it">Your growth team.</span></span></h2>
+      </div>
+      <div class="prose" data-reveal="fade">
+        <p>Most agencies sell services. We build growth infrastructure. Since 2019 we have worked with startups, e-commerce brands and established businesses across Hyderabad, Bangalore and Mumbai, from jewellery and fashion labels to lead-generation businesses and consumer brands.</p>
+        <p>Strategy, performance marketing, design, video production and web development sit under one roof in our Kondapur studio. That means the person reading your ad data can brief the next shoot the same week, and every channel works to the same plan.</p>
+        <p>We report on revenue, leads and return on spend, not impressions. That is why 90% of our clients stay with us.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head"><div>
+        <p class="eyebrow" data-reveal="fade">Our values</p>
+        <h2 class="h-1" data-split><span class="ln"><span>How we work,</span></span><span class="ln"><span class="it">every day.</span></span></h2>
+      </div></div>
+      <div class="values" data-reveal="stagger">
+        {values.map(([h, p], i) => <div class="value" data-tilt="5"><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{h}</h3><p class="muted">{p}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow" data-reveal="fade">Visit the studio</p>
+        <h2 class="h-2" data-reveal="fade" style="margin:14px 0 20px">{site.address.line1}, {site.address.locality}</h2>
+        <p class="lead" data-reveal="fade">{site.address.city}, {site.address.region} {site.address.postal}. {site.hours}.</p>
+        <a class="btn btn-red" style="margin-top:28px" href={site.mapsUrl} target="_blank" rel="noopener" data-magnetic data-reveal="fade">Get directions <span class="arr">→</span></a>
+      </div>
+      <div class="media ratio-43" data-reveal="mask">
+        <iframe class="map" style="aspect-ratio:auto;height:100%" title="SignAdz Studios on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Innov8+Pranava+Business+Park+Kondapur+Hyderabad&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+  <CTA title="Want to work" accent="with us?" text="Let's build something great together. Book a free strategy call." />
+</Base>
