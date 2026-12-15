@@ -264,17 +264,35 @@ function initHeader() {
 }
 
 /* ---------- Rotating word ---------- */
-function initRotator() {
+function initRotator(animate = true) {
   $$('.rotator').forEach((r) => {
     const track = r.firstElementChild;
     const n = track.children.length;
     if (n < 2) return;
+    // Each phrase stays on one line; if the widest one is wider than the
+    // headline column (small phones), shrink the rotator's text just enough.
+    const fit = () => {
+      r.style.fontSize = '';
+      const avail = r.parentElement.getBoundingClientRect().width;
+      const widest = Math.max(...[...track.children].map((s) => {
+        const g = document.createRange(); g.selectNodeContents(s); return g.getBoundingClientRect().width;
+      }));
+      if (widest > avail && avail > 0) r.style.fontSize = `${Math.floor((avail / widest) * 1000) / 1000}em`;
+    };
+    fit();
+    document.fonts?.ready.then(fit);
+    let rw = innerWidth;
+    addEventListener('resize', () => { if (innerWidth !== rw) { rw = innerWidth; fit(); } }, { passive: true });
+    if (!animate) return;
     let i = 0;
-    setInterval(() => {
+    // Start only once the hero headline has finished sliding in, so the first
+    // word change never overlaps the intro animation.
+    const start = () => setInterval(() => {
       if (document.hidden) return;
       i = (i + 1) % n;
       track.style.transform = `translateY(${-i * 1.05}em)`;
     }, 2400);
+    heroGate.then(() => setTimeout(start, 1600));
   });
 }
 
@@ -296,6 +314,7 @@ export function initMotion() {
     root.classList.add('no-loader');
     $$('.it').forEach((el) => el.classList.add('is-on'));
     setCountsFinal();
+    initRotator(false);
     initBeforeAfter();
     initHeader();
     return;
