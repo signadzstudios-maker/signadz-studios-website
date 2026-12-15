@@ -2,7 +2,7 @@
 // Drag or use arrow keys to compare. Put the "before" content in slot="before", "after" in slot="after".
 const { label = 'Compare before and after', before = 'Before', after = 'After', ratio } = Astro.props;
 ---
-<div class="ba" style={ratio ? `aspect-ratio:${ratio}` : undefined} data-cursor="Drag">
+<div class="ba" style={ratio ? `aspect-ratio:${ratio}` : undefined}>
   <div class="ba-pane ba-before"><slot name="before" /></div>
   <div class="ba-pane ba-after"><slot name="after" /></div>
   <span class="ba-label l">{before}</span>

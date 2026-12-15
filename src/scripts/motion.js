@@ -226,27 +226,6 @@ function initRipple() {
   });
 }
 
-/* ---------- Custom cursor ---------- */
-function initCursor() {
-  if (!finePointer) return;
-  const c = document.querySelector('.cursor');
-  if (!c) return;
-  root.classList.add('has-cursor');
-  const lbl = c.querySelector('.lbl');
-  const x = gsap.quickTo(c, 'x', { duration: .35, ease: 'power3.out' });
-  const y = gsap.quickTo(c, 'y', { duration: .35, ease: 'power3.out' });
-  let shown = false;
-  window.addEventListener('pointermove', (e) => { x(e.clientX); y(e.clientY); if (!shown) { shown = true; gsap.to(c, { opacity: 1, duration: .3 }); } }, { passive: true });
-  document.addEventListener('pointerover', (e) => {
-    const view = e.target.closest('[data-cursor]');
-    const link = e.target.closest('a, button, input, select, textarea, summary, label');
-    c.classList.toggle('is-view', !!view);
-    c.classList.toggle('is-link', !view && !!link);
-    if (view) lbl.textContent = view.dataset.cursor;
-  });
-  document.addEventListener('pointerleave', () => gsap.to(c, { opacity: 0, duration: .2 }));
-  document.addEventListener('pointerenter', () => gsap.to(c, { opacity: 1, duration: .2 }));
-}
 
 /* ---------- Header hide on scroll ---------- */
 function initHeader() {
@@ -296,13 +275,10 @@ function initRotator(animate = true) {
   });
 }
 
-/* ---------- Interactive 3D hero object (lazy) ---------- */
-function initHero3D() {
-  const host = document.querySelector('.hero-3d');
-  if (!host) return;
-  const load = () => import('./hero3d.js').then((m) => m.mountHero3D(host)).catch(() => {});
-  if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 1500 });
-  else setTimeout(load, 600);
+/* ---------- Hero dashboard: chart line draws in after the intro ---------- */
+function initDash() {
+  const d = document.querySelector('.dash');
+  if (d) heroGate.then(() => setTimeout(() => d.classList.add('is-drawn'), 700));
 }
 
 /* ---------- Boot ---------- */
@@ -329,11 +305,10 @@ export function initMotion() {
   initTilt();
   initMagnetic();
   initRipple();
-  initCursor();
   initHeader();
   initRotator();
   initBeforeAfter();
-  initHero3D();
+  initDash();
 
   // Images loading late can shift layout: refresh trigger positions.
   window.addEventListener('load', () => ScrollTrigger.refresh());

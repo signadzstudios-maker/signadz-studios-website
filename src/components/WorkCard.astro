@@ -2,7 +2,7 @@
 const { item, ratio = 'ratio-45', eager = false } = Astro.props;
 const img = item.images?.[0];
 ---
-<a class="work-card" href={`/work/${item.slug}`} data-cursor="View">
+<a class="work-card" href={`/work/${item.slug}`}>
   <div class={`media ${ratio} pixel-wrap`} data-parallax-img>
     {img
       ? <img src={img} alt={`${item.client}: ${item.category}`} loading={eager ? 'eager' : 'lazy'} decoding="async" referrerpolicy="no-referrer">

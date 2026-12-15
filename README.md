@@ -2,7 +2,7 @@
 
 Live at https://signadzstudios.com. Every push to `main` deploys automatically on Vercel.
 
-Static site built with Astro. Animation: GSAP + ScrollTrigger, Lenis smooth scroll, Three.js (hero object, lazy-loaded).
+Static site built with Astro. Animation: GSAP + ScrollTrigger, Lenis smooth scroll. The hero shows a client-results dashboard whose chart draws in after the logo intro.
 
 ## Run locally
 
@@ -40,8 +40,7 @@ Without them, the form opens WhatsApp with the enquiry prefilled, so no lead is 
 | Service pages | `src/data/services.json` |
 | Blog posts | `src/data/posts.js` |
 | Colours, type, all styles | `src/styles/global.css` |
-| Animations (loader, reveals, parallax, tilt, magnetic, cursor) | `src/scripts/motion.js` |
-| 3D hero object | `src/scripts/hero3d.js` |
+| Animations (loader, reveals, parallax, tilt, magnetic, hero dashboard) | `src/scripts/motion.js` |
 | Page layout, SEO tags, schema | `src/layouts/Base.astro` |
 
 ## Animation hooks
@@ -55,7 +54,6 @@ Add these attributes to any element:
 - `data-tilt` (optional max degrees): 3D tilt on hover
 - `data-magnetic`: magnetic button
 - `data-count="340" data-suffix="%"`: counter
-- `data-cursor="View"`: cursor label on hover
 
 All motion is turned off for visitors who prefer reduced motion. The logo loader shows once per browser session.
 

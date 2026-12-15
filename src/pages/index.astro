@@ -65,16 +65,39 @@ const schema = [{
             <div><dt><span data-count="90" data-suffix="%">90%</span></dt><dd>clients who stay</dd></div>
           </dl>
         </div>
-        <div class="hero-3d" aria-hidden="true" title="Drag to spin"></div>
-      </div>
-      <div class="hero-results" data-reveal="stagger" data-delay=".7">
-        {results.map((r) => (
-          <div class={`stat-card${r.red ? ' red' : ''}`} data-tilt>
-            <div class="k">{r.k}</div>
-            <div class="v"><span data-count={r.v} data-suffix={r.s}>{r.v.toLocaleString('en-IN')}{r.s}</span></div>
-            <p class="t">{r.t}</p>
-          </div>
-        ))}
+        <div class="hero-visual" data-reveal="fade" data-delay=".4">
+          <img class="hero-ring" src="/images/ring-light.webp" width="520" height="525" alt="" aria-hidden="true" loading="eager" />
+          <figure class="dash" data-tilt>
+            <figcaption class="dash-head">
+              <span><strong>Client results</strong><small>Online revenue index · Karaari</small></span>
+              <span class="dash-pill">6 months</span>
+            </figcaption>
+            <svg class="dash-chart" viewBox="0 0 400 170" role="img" aria-label="Karaari online revenue index rising from 100 to 440 over six months">
+              <defs>
+                <linearGradient id="dashFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#F7941D" stop-opacity=".32" />
+                  <stop offset="1" stop-color="#F7941D" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <g class="dash-grid" aria-hidden="true">
+                <line x1="0" y1="40" x2="400" y2="40" /><line x1="0" y1="85" x2="400" y2="85" /><line x1="0" y1="130" x2="400" y2="130" />
+              </g>
+              <path class="dash-area" d="M0 150 C 60 146, 95 138, 140 124 S 230 92, 270 70 S 350 30, 400 18 L 400 170 L 0 170 Z" fill="url(#dashFill)" />
+              <path class="dash-line" pathLength="1" d="M0 150 C 60 146, 95 138, 140 124 S 230 92, 270 70 S 350 30, 400 18" />
+              <circle class="dash-dot" cx="400" cy="18" r="5" />
+            </svg>
+            <div class="dash-axis" aria-hidden="true"><span>M1</span><span>M2</span><span>M3</span><span>M4</span><span>M5</span><span>M6</span></div>
+            <ul class="dash-kpis">
+              {results.map((r) => (
+                <li class={r.red ? 'on' : ''}>
+                  <b><span data-count={r.v} data-suffix={r.s}>{r.v.toLocaleString('en-IN')}{r.s}</span></b>
+                  <span>{r.t}</span>
+                  <small>{r.k}</small>
+                </li>
+              ))}
+            </ul>
+          </figure>
+        </div>
       </div>
     </div>
   </section>
