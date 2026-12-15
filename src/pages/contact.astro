@@ -9,7 +9,7 @@ const schema = [crumbs([{ name: 'Contact', href: '/contact' }]), { '@context': '
   description="Book a free strategy call with SignAdz Studios. Visit us at Innov8 Pranava Business Park, Kondapur, Hyderabad, call +91 90190 86169 or message us on WhatsApp."
   schema={schema}>
   <PageHero eyebrow="Contact" crumbs={[{ name: 'Contact' }]} lead="Tell us about your business and goals. We reply within one working day, usually much sooner.">
-    <span class="ln"><span>Let's grow</span></span><span class="ln"><span class="it">your brand.</span></span>
+    <span class="ln"><span>Let's grow</span></span><span class="ln"><span class="it"><span class="mk">your brand.</span></span></span>
   </PageHero>
   <section class="section">
     <div class="wrap contact-grid">
@@ -41,7 +41,7 @@ const schema = [crumbs([{ name: 'Contact', href: '/contact' }]), { '@context': '
       <aside class="info-card" data-reveal="fade" data-delay=".15">
         <span class="deco-ring" style="width:260px;height:260px;right:-100px;top:-100px" data-speed="-0.2" aria-hidden="true"></span>
         <div><h3>Visit</h3><p>{site.address.line1}<br>{site.address.locality}, {site.address.city}<br>{site.address.region} {site.address.postal}, India</p><a class="link-arrow" style="margin-top:8px" href={site.mapsUrl} target="_blank" rel="noopener">Get directions <span>→</span></a></div>
-        <div><h3>Call</h3><a href={site.phoneHref} style="font-size:22px;font-family:var(--serif);font-weight:700">{site.phone}</a></div>
+        <div><h3>Call</h3><a href={site.phoneHref} style="font-size:22px;font-family:var(--display);font-weight:700">{site.phone}</a></div>
         <div><h3>Email</h3><a href={`mailto:${site.email}`}>{site.email}</a></div>
         <div><h3>Hours</h3><p>{site.hours}</p></div>
         <a class="btn btn-white" href={site.whatsapp} target="_blank" rel="noopener" data-magnetic>Chat on WhatsApp <span class="arr">→</span></a>

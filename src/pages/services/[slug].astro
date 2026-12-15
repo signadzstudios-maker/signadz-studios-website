@@ -30,7 +30,7 @@ const schema = [
 ---
 <Base title={s.title} description={s.description} schema={schema}>
   <PageHero eyebrow={s.group === 'technology' ? s.name : `${s.name} · Hyderabad`} crumbs={[{ name: 'Services', href: '/services' }, { name: s.name }]} lead={s.intro[0]}>
-    <span class="ln"><span>{words.slice(0, cut).join(' ')}</span></span><span class="ln"><span class="it">{words.slice(cut).join(' ')}</span></span>
+    <span class="ln"><span>{words.slice(0, cut).join(' ')}</span></span><span class="ln"><span class="it"><span class="mk">{words.slice(cut).join(' ')}</span></span></span>
     <div slot="extra" class="hero-ctas" data-reveal="fade" data-delay=".35">
       <a class="btn btn-red" href="/contact" data-magnetic>Book a free strategy call <span class="arr">→</span></a>
       <a class="btn btn-line" href={site.whatsapp} target="_blank" rel="noopener" data-magnetic>WhatsApp us</a>
@@ -56,7 +56,7 @@ const schema = [
     <div class="wrap">
       <div class="sec-head"><div>
         <p class="eyebrow" data-reveal="fade">Process</p>
-        <h2 class="h-1" data-split><span class="ln"><span>How we deliver</span></span><span class="ln"><span class="it">{s.name.toLowerCase().includes('seo') ? 'SEO' : s.name}.</span></span></h2>
+        <h2 class="h-1" data-split><span class="ln"><span>How we deliver</span></span><span class="ln"><span class="it"><span class="mk">{s.name.toLowerCase().includes('seo') ? 'SEO' : s.name}.</span></span></span></h2>
       </div></div>
       <ol class="steps" data-reveal="stagger">
         {s.process.map((p, i) => <li class="step"><span class="num">{String(i + 1).padStart(2, '0')}</span><h3>{p}</h3></li>)}
@@ -69,7 +69,7 @@ const schema = [
       <div class="wrap">
         <div class="sec-head"><div>
           <p class="eyebrow" data-reveal="fade">Results</p>
-          <h2 class="h-1" data-split><span class="ln"><span>Work that</span></span><span class="ln"><span class="it">proves it.</span></span></h2>
+          <h2 class="h-1" data-split><span class="ln"><span>Work that</span></span><span class="ln"><span class="it"><span class="mk">proves it.</span></span></span></h2>
         </div><a class="link-arrow" href="/work" data-reveal="fade">All case studies <span>→</span></a></div>
         <div class="grid-3">{relatedWork.map((w, i) => <div data-reveal="fade" data-delay={i * .1}><WorkCard item={w} ratio="ratio-43" /></div>)}</div>
       </div>
@@ -80,7 +80,7 @@ const schema = [
     <div class="wrap split">
       <div>
         <p class="eyebrow" data-reveal="fade">FAQ</p>
-        <h2 class="h-1" data-split style="margin-top:14px"><span class="ln"><span>Questions about</span></span><span class="ln"><span class="it">{s.name}.</span></span></h2>
+        <h2 class="h-1" data-split style="margin-top:14px"><span class="ln"><span>Questions about</span></span><span class="ln"><span class="it"><span class="mk">{s.name}.</span></span></span></h2>
         {others.length > 0 && (
           <div style="margin-top:40px" data-reveal="fade">
             <p class="muted" style="font-size:14px;margin-bottom:10px">Related services</p>

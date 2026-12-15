@@ -18,15 +18,35 @@ export function mountHero3D(host) {
   const group = new THREE.Group();
   scene.add(group);
 
-  const core = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(1.35, 1),
-    new THREE.MeshStandardMaterial({ color: 0xbb1a1a, roughness: 0.28, metalness: 0.35, flatShading: true }),
-  );
+  // The SignAdz mark in 3D: two interlocking triangle frames (orange + charcoal) inside a ring.
+  const triFrame = (r, w) => {
+    const pts = [0, 1, 2].map((i) => {
+      const a = Math.PI / 2 + (i * Math.PI * 2) / 3;
+      return [Math.cos(a), Math.sin(a)];
+    });
+    const shape = new THREE.Shape();
+    pts.forEach(([x, y], i) => (i ? shape.lineTo(x * r, y * r) : shape.moveTo(x * r, y * r)));
+    shape.closePath();
+    const hole = new THREE.Path();
+    const ri = r - w * 2; // inner triangle (frame width w)
+    [...pts].reverse().forEach(([x, y], i) => (i ? hole.lineTo(x * ri, y * ri) : hole.moveTo(x * ri, y * ri)));
+    hole.closePath();
+    shape.holes.push(hole);
+    const g = new THREE.ExtrudeGeometry(shape, { depth: 0.32, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.06, bevelSegments: 4, curveSegments: 1 });
+    g.center();
+    return g;
+  };
+  const core = new THREE.Group();
+  const orange = new THREE.Mesh(triFrame(1.45, 0.24), new THREE.MeshStandardMaterial({ color: 0xf7941d, roughness: 0.35, metalness: 0.25 }));
+  const charcoal = new THREE.Mesh(triFrame(1.2, 0.22), new THREE.MeshStandardMaterial({ color: 0xf4f4f2, roughness: 0.4, metalness: 0.1 }));
+  charcoal.rotation.set(0.18, 0.4, Math.PI);
+  charcoal.position.set(-0.08, -0.1, 0.05);
+  core.add(orange, charcoal);
   group.add(core);
 
-  const shell = new THREE.LineSegments(
-    new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(2.05, 1)),
-    new THREE.LineBasicMaterial({ color: 0xe5483f, transparent: true, opacity: 0.35 }),
+  const shell = new THREE.Mesh(
+    new THREE.TorusGeometry(2.15, 0.018, 12, 160),
+    new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55 }),
   );
   group.add(shell);
 
@@ -41,7 +61,7 @@ export function mountHero3D(host) {
     pos[i * 3 + 2] = Math.sin(a) * r;
   }
   ringGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const ring = new THREE.Points(ringGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.035, transparent: true, opacity: 0.75 }));
+  const ring = new THREE.Points(ringGeo, new THREE.PointsMaterial({ color: 0xf7941d, size: 0.035, transparent: true, opacity: 0.8 }));
   ring.rotation.x = 0.42;
   ring.rotation.z = -0.18;
   scene.add(ring);
@@ -50,7 +70,7 @@ export function mountHero3D(host) {
   const key = new THREE.DirectionalLight(0xffffff, 2.4);
   key.position.set(3, 4, 5);
   scene.add(key);
-  const rim = new THREE.PointLight(0xe5483f, 30, 20);
+  const rim = new THREE.PointLight(0xf7941d, 30, 20);
   rim.position.set(-4, -2, 2);
   scene.add(rim);
 
@@ -102,7 +122,7 @@ export function mountHero3D(host) {
     const t = (performance.now() - t0) / 1000;
     if (!dragging) { vx *= 0.95; vy += (0.004 - vy) * 0.03; }
     core.rotation.y += vy; core.rotation.x += vx;
-    shell.rotation.y -= vy * 0.6; shell.rotation.x -= vx * 0.6;
+    shell.rotation.x = 0.25 + Math.sin(t * 0.5) * 0.12; shell.rotation.y = Math.cos(t * 0.4) * 0.18;
     group.rotation.x += (tx - group.rotation.x) * 0.05;
     group.rotation.y += (ty - group.rotation.y) * 0.05;
     group.position.y = Math.sin(t * 0.9) * 0.08;

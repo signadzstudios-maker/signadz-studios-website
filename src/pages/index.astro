@@ -92,7 +92,7 @@ const schema = [{
       <div class="sec-head">
         <div>
           <p class="eyebrow" data-reveal="fade">What we do</p>
-          <h2 class="h-1" data-split><span class="ln"><span>{coreServices.length} services.</span></span><span class="ln"><span class="it">One growth system.</span></span></h2>
+          <h2 class="h-1" data-split><span class="ln"><span>{coreServices.length} services.</span></span><span class="ln"><span class="it"><span class="mk">One growth system.</span></span></span></h2>
         </div>
         <a class="link-arrow" href="/services" data-reveal="fade">All services <span>→</span></a>
       </div>
@@ -121,7 +121,7 @@ const schema = [{
       <div class="sec-head">
         <div>
           <p class="eyebrow" data-reveal="fade">Selected work</p>
-          <h2 class="h-1" data-split><span class="ln"><span>Real clients.</span></span><span class="ln"><span class="it">Real numbers.</span></span></h2>
+          <h2 class="h-1" data-split><span class="ln"><span>Real clients.</span></span><span class="ln"><span class="it"><span class="mk">Real numbers.</span></span></span></h2>
         </div>
         <a class="link-arrow" href="/work" data-reveal="fade">All case studies <span>→</span></a>
       </div>
@@ -139,7 +139,7 @@ const schema = [{
       <div class="sec-head">
         <div>
           <p class="eyebrow" data-reveal="fade">Before and after</p>
-          <h2 class="h-1" data-split><span class="ln"><span>What changes when</span></span><span class="ln"><span class="it">the system goes live.</span></span></h2>
+          <h2 class="h-1" data-split><span class="ln"><span>What changes when</span></span><span class="ln"><span class="it"><span class="mk">the system goes live.</span></span></span></h2>
         </div>
         <p class="lead" style="max-width:420px" data-reveal="fade">Drag the slider. On the left, where KARAARI started. On the right, six months after we took over their campaigns and product visuals.</p>
       </div>
@@ -156,8 +156,8 @@ const schema = [{
           <div slot="after" class="ba-dash is-after">
             <div class="ba-top"><span class="k">Online revenue index</span><span class="big">440</span><span class="sub">+340% in 6 months</span></div>
             <svg class="ba-chart" viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M0 190 L100 172 L200 150 L300 118 L400 86 L500 52 L600 20" fill="none" stroke="#fff" stroke-width="3"/>
-              <path d="M0 190 L100 172 L200 150 L300 118 L400 86 L500 52 L600 20 L600 220 L0 220Z" fill="rgba(255,255,255,.14)"/>
+              <path d="M0 190 L100 172 L200 150 L300 118 L400 86 L500 52 L600 20" fill="none" stroke="#1E1E1E" stroke-width="3"/>
+              <path d="M0 190 L100 172 L200 150 L300 118 L400 86 L500 52 L600 20 L600 220 L0 220Z" fill="rgba(30,30,30,.12)"/>
             </svg>
             <ul class="ba-list"><li>Styled shoots and high-end retouching</li><li>Meta Ads with weekly creative testing</li><li>Premium A+ marketplace content</li></ul>
           </div>
@@ -173,7 +173,7 @@ const schema = [{
       <div class="sec-head">
         <div>
           <p class="eyebrow" data-reveal="fade">How we work</p>
-          <h2 class="h-1" data-split><span class="ln"><span>Four steps,</span></span><span class="ln"><span class="it">every engagement.</span></span></h2>
+          <h2 class="h-1" data-split><span class="ln"><span>Four steps,</span></span><span class="ln"><span class="it"><span class="mk">every engagement.</span></span></span></h2>
         </div>
       </div>
       <ol class="steps" data-reveal="stagger">
@@ -202,15 +202,15 @@ const schema = [{
   <!-- Why -->
   <section class="section">
     <div class="wrap why-grid">
-      <div class="why-panel redbg" data-tilt="4" data-reveal="mask">
-        <span class="deco-ring" style="width:320px;height:320px;right:-90px;top:-90px;border-color:rgba(255,255,255,.3)" data-speed="-0.3" aria-hidden="true"></span>
-        <img src="/images/logo-dark.webp" alt="" width="240" height="168" loading="lazy">
+      <div class="why-panel dark" data-tilt="4" data-reveal="mask">
+        <span class="deco-ring" style="width:320px;height:320px;right:-90px;top:-90px;border-color:rgba(247,148,29,.35)" data-speed="-0.3" aria-hidden="true"></span>
+        <img class="mark" src="/images/mark-light.webp" alt="" width="150" height="150" loading="lazy" data-speed="-0.15">
         <p class="why-big"><span data-count="2019" data-from="2000">2019</span></p>
         <p>Growing brands from our studio in Kondapur, Hyderabad.</p>
       </div>
       <div>
         <p class="eyebrow" data-reveal="fade">Why SignAdz</p>
-        <h2 class="h-1" data-split style="margin:14px 0 36px"><span class="ln"><span>Not an agency.</span></span><span class="ln"><span class="it">Your growth team.</span></span></h2>
+        <h2 class="h-1" data-split style="margin:14px 0 36px"><span class="ln"><span>Not an agency.</span></span><span class="ln"><span class="it"><span class="mk">Your growth team.</span></span></span></h2>
         <div class="why-list" data-reveal="stagger">
           {why.map(([h, p]) => <div><h3>{h}</h3><p class="muted">{p}</p></div>)}
         </div>
@@ -243,7 +243,7 @@ const schema = [{
       <div class="sec-head">
         <div>
           <p class="eyebrow" data-reveal="fade">Insights</p>
-          <h2 class="h-1" data-split><span class="ln"><span>Notes from</span></span><span class="ln"><span class="it">the growth team.</span></span></h2>
+          <h2 class="h-1" data-split><span class="ln"><span>Notes from</span></span><span class="ln"><span class="it"><span class="mk">the growth team.</span></span></span></h2>
         </div>
         <a class="link-arrow" href="/blog" data-reveal="fade">All articles <span>→</span></a>
       </div>

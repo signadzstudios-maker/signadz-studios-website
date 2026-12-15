@@ -16,14 +16,14 @@ const schema = [
 ---
 <Base title={`${w.title} | SignAdz Studios`} description={desc.slice(0, 158)} schema={schema} image={w.images[0] || undefined} type="article">
   <PageHero eyebrow={w.industry} crumbs={[{ name: 'Work', href: '/work' }, { name: w.client }]} lead={w.summary}>
-    <span class="ln"><span>{w.title.split(':')[0]}</span></span><span class="ln"><span class="it">{(w.title.split(':')[1] || '').trim()}</span></span>
+    <span class="ln"><span>{w.title.split(':')[0]}</span></span><span class="ln"><span class="it"><span class="mk">{(w.title.split(':')[1] || '').trim()}</span></span></span>
     <div slot="extra" data-reveal="fade" data-delay=".35" style="display:flex;flex-direction:column;gap:28px">
       <div class="tags">{w.services.map((t) => <span>{t}</span>)}</div>
       {w.result && (
         <div class="stat-card red" style="max-width:440px" data-tilt>
           <div class="k">Result</div>
           <div class="v"><span data-count={w.result.value} data-suffix={w.result.suffix}>{w.result.value.toLocaleString('en-IN')}{w.result.suffix}</span></div>
-          <p style="color:#FBE3E1">{w.result.label}</p>
+          <p style="color:rgba(30,30,30,.78)">{w.result.label}</p>
         </div>
       )}
     </div>
@@ -33,7 +33,7 @@ const schema = [
     <div class="wrap split">
       <div>
         <p class="eyebrow" data-reveal="fade">What we did</p>
-        <h2 class="h-1" data-split style="margin-top:14px"><span class="ln"><span>The work behind</span></span><span class="ln"><span class="it">the result.</span></span></h2>
+        <h2 class="h-1" data-split style="margin-top:14px"><span class="ln"><span>The work behind</span></span><span class="ln"><span class="it"><span class="mk">the result.</span></span></span></h2>
       </div>
       <div class="steps" style="grid-template-columns:1fr" data-reveal="stagger">
         {w.did.map(([h, p], i) => <div class="step"><span class="num">{String(i + 1).padStart(2, '0')}</span><h3>{h}</h3><p>{p}</p></div>)}

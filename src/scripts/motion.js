@@ -71,13 +71,20 @@ function runLoader() {
       defaults: { ease: 'power3.inOut' },
       onComplete: () => { loader.remove(); lenis?.start(); },
     });
-    tl.to(loader.querySelector('.bar i'), { scaleX: 1, duration: .75, ease: 'power2.inOut' }, 0)
-      .to(loader.querySelector('img'), { clipPath: 'inset(0 0% 0 0)', duration: .7 }, .1)
-      .to(loader.querySelector('img'), { scale: .96, opacity: 0, duration: .3, ease: 'power2.in' }, .9)
-      .to(loader.querySelector('.bar'), { opacity: 0, duration: .2 }, .85)
-      .to(loader.querySelector('.curtain'), { scaleY: 1, duration: .4 }, .95)
-      .add(resolve, 1.2)
-      .to(loader, { yPercent: -100, duration: .6, ease: 'power4.inOut' }, 1.2);
+    const q = (sel) => loader.querySelector(sel);
+    // The logo assembles: the brush ring spins in, the triangle mark lands, the wordmark rises.
+    gsap.set(q('.ring'), { rotation: -140, scale: .7 });
+    gsap.set(q('.tri'), { scale: .4, yPercent: 14 });
+    gsap.set(q('.word'), { yPercent: 105, opacity: 1 });
+    tl.to(q('.bar i'), { scaleX: 1, duration: 1, ease: 'power2.inOut' }, 0)
+      .to(q('.ring'), { opacity: 1, rotation: 0, scale: 1, duration: .8, ease: 'expo.out' }, 0)
+      .to(q('.tri'), { opacity: 1, scale: 1, yPercent: 0, duration: .55, ease: 'back.out(1.7)' }, .3)
+      .to(q('.word'), { yPercent: 0, duration: .5, ease: 'power3.out' }, .5)
+      .to([q('.lg'), q('.word-wrap')], { scale: .94, opacity: 0, duration: .3, ease: 'power2.in' }, 1.1)
+      .to(q('.bar'), { opacity: 0, duration: .2 }, 1.05)
+      .to(q('.curtain'), { scaleY: 1, duration: .4 }, 1.15)
+      .add(resolve, 1.45)
+      .to(loader, { yPercent: -100, duration: .6, ease: 'power4.inOut' }, 1.45);
   });
 }
 
@@ -128,6 +135,18 @@ function initReveals(heroReady) {
     const o = { v: from };
     el.textContent = format(from) + suffix;
     make(el, (tl) => tl.to(o, { v: end, duration: 1.8, ease: 'power2.out', onUpdate: () => { el.textContent = format(o.v) + suffix; } }));
+  });
+}
+
+/* ---------- Accent marker strokes draw in when their heading appears ---------- */
+let heroGate = Promise.resolve();
+function initMarkers() {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-on'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -12% 0px' });
+  $$('.it').forEach((el) => {
+    if (el.closest('[data-hero]')) heroGate.then(() => el.classList.add('is-on'));
+    else io.observe(el);
   });
 }
 
@@ -275,6 +294,7 @@ export function initMotion() {
 
   if (reduce) {
     root.classList.add('no-loader');
+    $$('.it').forEach((el) => el.classList.add('is-on'));
     setCountsFinal();
     initBeforeAfter();
     initHeader();
@@ -283,6 +303,8 @@ export function initMotion() {
 
   initLenis();
   const heroReady = runLoader();
+  heroGate = heroReady;
+  initMarkers();
   initReveals(heroReady.then(() => new Promise((r) => setTimeout(r, root.classList.contains('no-loader') ? 80 : 0))));
   initParallax();
   initTilt();

@@ -3,16 +3,16 @@ import { site } from '../data/site.js';
 const { title = 'Your competitors are growing.', accent = 'Are you?', text = 'Book a free, no-obligation strategy call. We will audit your current marketing and show you where the growth is.' } = Astro.props;
 ---
 <section class="section redbg cta-sec">
-  <span class="deco-ring" style="width:520px;height:520px;right:-160px;top:-200px;border-color:rgba(255,255,255,.25)" data-speed="-0.3" aria-hidden="true"></span>
-  <span class="deco-ring" style="width:260px;height:260px;left:-80px;bottom:-120px;border-color:rgba(255,255,255,.2)" data-speed="0.25" aria-hidden="true"></span>
+  <span class="deco-ring" style="width:520px;height:520px;right:-160px;top:-200px;border-color:rgba(30,30,30,.18)" data-speed="-0.3" aria-hidden="true"></span>
+  <span class="deco-ring" style="width:260px;height:260px;left:-80px;bottom:-120px;border-color:rgba(30,30,30,.14)" data-speed="0.25" aria-hidden="true"></span>
   <div class="wrap cta-band">
     <div style="max-width:720px;display:flex;flex-direction:column;gap:18px">
-      <h2 class="h-1" data-split><span class="ln"><span>{title}</span></span><span class="ln"><span class="it">{accent}</span></span></h2>
-      <p style="font-size:18px;color:#FBE3E1" data-reveal="fade">{text}</p>
+      <h2 class="h-1" data-split><span class="ln"><span>{title}</span></span><span class="ln"><span class="it"><span class="mk">{accent}</span></span></span></h2>
+      <p style="font-size:18px;color:rgba(30,30,30,.8)" data-reveal="fade">{text}</p>
     </div>
     <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start" data-reveal="fade">
       <a class="btn btn-white" href="/contact" data-magnetic>Book a free strategy call <span class="arr">→</span></a>
-      <a class="link-arrow" href={site.whatsapp} target="_blank" rel="noopener" style="color:#fff">or message us on WhatsApp <span>→</span></a>
+      <a class="link-arrow" href={site.whatsapp} target="_blank" rel="noopener" style="color:var(--ink)">or message us on WhatsApp <span>→</span></a>
     </div>
   </div>
 </section>
